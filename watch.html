@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Our Body Electric — Watch Now</title>
+<link rel="icon" type="image/png" href="bicep.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #080808;
+    color: #f5f2f0;
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: max(env(safe-area-inset-top), 40px) clamp(16px, 5vw, 32px) max(env(safe-area-inset-bottom), 40px);
+  }
+
+  .page {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* ── WORDMARK ── */
+  .wordmark {
+    width: clamp(200px, 55vw, 340px);
+    height: auto;
+    margin-bottom: clamp(1.5rem, 4vw, 2.2rem);
+    display: block;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  /* ── BOXES ── */
+  .box {
+    width: 100%;
+    border: 1.5px solid #f050b0;
+    box-shadow: 0 0 32px rgba(240,80,176,0.15), inset 0 0 24px rgba(240,80,176,0.04);
+    padding: clamp(1.5rem, 5vw, 2rem) clamp(1.25rem, 4vw, 1.75rem);
+    animation: fadeUp 0.7s ease 0.25s both;
+  }
+
+  .box + .box {
+    margin-top: clamp(1.25rem, 4vw, 1.75rem);
+    animation-delay: 0.4s;
+  }
+
+  .box.quiet {
+    border-color: rgba(240,80,176,0.35);
+    box-shadow: none;
+  }
+
+  .heading {
+    font-family: 'Nunito Sans', Avenir, sans-serif;
+    font-size: clamp(1.15rem, 4vw, 1.4rem);
+    font-weight: 700;
+    color: #f5f2f0;
+    margin-bottom: clamp(0.4rem, 1.5vw, 0.6rem);
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    font-family: 'Nunito Sans', Avenir, sans-serif;
+    font-size: clamp(0.88rem, 3vw, 1rem);
+    font-weight: 300;
+    color: rgba(245,242,240,0.85);
+    line-height: 1.6;
+    margin-bottom: clamp(1.1rem, 3.5vw, 1.5rem);
+  }
+
+  /* ── WATCH LINKS ── */
+  .watch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .watch-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 0.9rem 1.1rem;
+    background: linear-gradient(135deg, #f860c0 0%, #d050d0 45%, #9040e8 100%);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Nunito Sans', Avenir, sans-serif;
+    font-size: clamp(0.82rem, 2.8vw, 0.92rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: filter 0.2s, transform 0.1s;
+  }
+
+  .watch-link:hover { filter: brightness(1.1); }
+  .watch-link:active { transform: scale(0.99); }
+
+  .watch-link .arrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  /* Disabled (coming soon) */
+  .watch-link.disabled {
+    background: transparent;
+    border: 1px solid rgba(245,242,240,0.15);
+    color: rgba(245,242,240,0.3);
+    cursor: not-allowed;
+  }
+
+  .watch-link.disabled:hover { filter: none; }
+  .watch-link.disabled:active { transform: none; }
+
+  .watch-link .soon {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,242,240,0.3);
+    transition: color 0.2s;
+  }
+
+  .watch-link.disabled:hover .soon,
+  .watch-link.disabled:focus .soon { color: #f050b0; }
+
+  .watch-link .soon .hover-text { display: none; }
+  .watch-link.disabled:hover .soon .rest-text,
+  .watch-link.disabled:focus .soon .rest-text { display: none; }
+  .watch-link.disabled:hover .soon .hover-text,
+  .watch-link.disabled:focus .soon .hover-text { display: inline; }
+
+  /* ── REQUEST FORM ── */
+  .field-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #f050b0;
+    margin: 1rem 0 0.4rem;
+  }
+
+  .field-label:first-of-type { margin-top: 0; }
+
+  .field-label .opt {
+    color: rgba(245,242,240,0.3);
+    letter-spacing: 0.15em;
+  }
+
+  .input, .select, .textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(240,80,176,0.4);
+    color: #f5f2f0;
+    font-family: 'Nunito Sans', Avenir, sans-serif;
+    font-weight: 300;
+    font-size: max(16px, 1rem); /* prevents iOS zoom */
+    padding: 0.85rem 1rem;
+    outline: none;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .input::placeholder, .textarea::placeholder { color: rgba(245,242,240,0.3); }
+
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: #f050b0;
+    background: rgba(240,80,176,0.06);
+  }
+
+  .select {
+    background-image: linear-gradient(45deg, transparent 50%, #f050b0 50%), linear-gradient(135deg, #f050b0 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
+
+  .select option { background: #111; color: #f5f2f0; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .row .field-label { margin-top: 1rem; }
+
+  .textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+
+  .hidden { display: none; }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #f860c0 0%, #d050d0 45%, #9040e8 100%);
+    border: none;
+    color: #fff;
+    font-family: 'Nunito Sans', Avenir, sans-serif;
+    font-size: clamp(0.78rem, 2.8vw, 0.9rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: clamp(0.9rem, 3vw, 1.1rem);
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.1s;
+    margin-top: 1.25rem;
+    border-radius: 0;
+    -webkit-appearance: none;
+    min-height: 48px;
+  }
+
+  .submit-btn:hover { filter: brightness(1.1); }
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* ── THANK YOU STATE ── */
+  .thankyou { display: none; }
+
+  .thankyou-mark {
+    font-size: clamp(1rem, 3.5vw, 1.2rem);
+    color: #f050b0;
+    margin-bottom: clamp(0.75rem, 2.5vw, 1rem);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── BACK LINK ── */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: clamp(1.25rem, 4vw, 1.75rem);
+    font-size: clamp(0.6rem, 2vw, 0.68rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,242,240,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+    animation: fadeUp 0.7s ease 0.55s both;
+    min-height: 44px;
+    padding: 8px 0;
+  }
+
+  .back-link:hover { color: #f050b0; }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 420px) {
+    .row { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  /* Touch screens have no hover: always show "To come" */
+  @media (hover: none) {
+    .watch-link.disabled .soon .rest-text { display: none; }
+    .watch-link.disabled .soon .hover-text { display: inline; }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+
+  <img src="images/film_title_gradient.png" alt="Our Body Electric" class="wordmark">
+
+  <!-- WATCH -->
+  <section class="box">
+    <h1 class="heading">Watch the film.</h1>
+    <p class="sub">Our Body Electric is available to rent or buy online.</p>
+
+    <div class="watch-list">
+      <a class="watch-link" href="https://www.youtube.com/watch?v=CtZR2U_mDTU" target="_blank" rel="noopener">
+        <span>YouTube Movies</span><span class="arrow">→</span>
+      </a>
+      <a class="watch-link" href="https://play.google.com/store/movies/details?id=W2wr6r2AeGs.P" target="_blank" rel="noopener">
+        <span>Google Play</span><span class="arrow">→</span>
+      </a>
+      <span class="watch-link disabled" role="link" aria-disabled="true" tabindex="0" title="Coming soon">
+        <span>Amazon Video</span>
+        <span class="soon"><span class="rest-text">Soon</span><span class="hover-text">Coming soon</span></span>
+      </span>
+    </div>
+  </section>
+
+  <!-- HOST A SCREENING -->
+  <section class="box quiet" id="host">
+    <div id="request-wrap">
+      <h2 class="heading">Host a screening.</h2>
+      <p class="sub">Interested in sharing the film with your community? Tell us a little about yourself and what you have in mind.</p>
+
+      <form name="screening-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="request-form" onsubmit="handleRequest(event)">
+        <input type="hidden" name="form-name" value="screening-request">
+        <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+        <label class="field-label" for="r-name">Name</label>
+        <input class="input" id="r-name" name="name" type="text" autocomplete="name" required>
+
+        <label class="field-label" for="r-email">Email</label>
+        <input class="input" id="r-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+
+        <div class="row">
+          <div>
+            <label class="field-label" for="r-org">Organization <span class="opt">(optional)</span></label>
+            <input class="input" id="r-org" name="organization" type="text">
+          </div>
+          <div>
+            <label class="field-label" for="r-city">City</label>
+            <input class="input" id="r-city" name="city" type="text" required>
+          </div>
+        </div>
+
+        <label class="field-label" for="r-msg">What are you hoping to do?</label>
+        <textarea class="textarea" id="r-msg" name="message" required></textarea>
+
+        <button type="submit" class="submit-btn" id="request-btn">Send request</button>
+      </form>
+    </div>
+
+    <div class="thankyou" id="request-thanks">
+      <div class="thankyou-mark">✦</div>
+      <h2 class="heading">Request received.</h2>
+      <p class="sub" style="margin-bottom:0">Thank you. We'll be in touch soon about bringing Our Body Electric to you.</p>
+    </div>
+  </section>
+
+  <a class="back-link" href="https://ourbodyelectricfilm.com">← ourbodyelectricfilm.com</a>
+
+</main>
+
+<script>
+async function handleRequest(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('request-btn');
+  btn.textContent = '...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (res.ok) {
+      document.getElementById('request-wrap').style.display = 'none';
+      document.getElementById('request-thanks').style.display = 'block';
+    } else {
+      throw new Error('Status ' + res.status);
+    }
+  } catch (err) {
+    console.error('Form error:', err);
+    btn.textContent = 'Try again';
+    btn.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>
