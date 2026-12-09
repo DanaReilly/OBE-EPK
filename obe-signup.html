@@ -233,6 +233,14 @@
   @media (min-width: 600px) {
     .signup-input, .signup-input::placeholder { font-size: 1rem; }
   }
+
+  /* ── SPAM TRAP (hidden from people, visible to bots) ── */
+  .hp-field {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+  }
 </style>
 </head>
 <body>
@@ -247,6 +255,7 @@
     <p class="signup-sub">Be the first to know when the film is available to watch online.</p>
 
     <form onsubmit="handleSignup(event)" id="signup-form">
+      <div class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="text" class="signup-input" id="name-input" placeholder="Your name" autocomplete="given-name">
       <input type="email" class="signup-input" id="email-input" placeholder="your@email.com" autocomplete="email" inputmode="email" required>
       <button type="submit" class="signup-btn" id="submit-btn">Notify me</button>
@@ -256,8 +265,8 @@
   <!-- THANK YOU STATE -->
   <div class="thankyou-box" id="thankyou-box">
     <div class="thankyou-mark">✦</div>
-    <div class="thankyou-heading">You're on the list.</div>
-    <p class="thankyou-sub">Thank you — go back to our site to learn more about the film and upcoming screenings.</p>
+    <div class="thankyou-heading">Almost there.</div>
+    <p class="thankyou-sub">Check your inbox and click the link to confirm your email. While you wait, visit our site to learn more about the film and upcoming screenings.</p>
     <a class="thankyou-btn" href="https://ourbodyelectricfilm.com">Visit ourbodyelectricfilm.com</a>
   </div>
 
@@ -266,28 +275,42 @@
 </main>
 
 <script>
+const pageLoadedAt = Date.now();
+
+function showThanks() {
+  document.getElementById('signup-box').style.display = 'none';
+  document.getElementById('thankyou-box').style.display = 'block';
+}
+
 async function handleSignup(e) {
   e.preventDefault();
+  const form = e.target;
   const btn = document.getElementById('submit-btn');
   const email = document.getElementById('email-input').value.trim();
   const name = document.getElementById('name-input').value.trim();
+  const website = form.querySelector('input[name="website"]').value;
+  const elapsed = Date.now() - pageLoadedAt;
+
+  // Bots fill the hidden field or submit instantly: show success, send nothing
+  if (website || elapsed < 3000) {
+    showThanks();
+    return;
+  }
 
   btn.textContent = '...';
   btn.disabled = true;
 
   try {
     const res = await fetch('/.netlify/functions/subscribe', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ email: email, name: name })
-});
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, name: name, website: website, elapsed: elapsed })
+    });
 
-    if (res.ok || res.status === 200 || res.status === 201) {
-      document.getElementById('signup-box').style.display = 'none';
-      const ty = document.getElementById('thankyou-box');
-      ty.style.display = 'block';
+    if (res.ok) {
+      showThanks();
     } else {
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       console.error('MailerLite error:', data);
       btn.textContent = 'Try again';
       btn.disabled = false;

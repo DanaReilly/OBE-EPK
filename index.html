@@ -392,6 +392,14 @@
     footer { padding: 1rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
     footer span { font-size: 0.65rem; }
   }
+
+  /* ── SPAM TRAP (hidden from people, visible to bots) ── */
+  .hp-field {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+  }
 </style>
 </head>
 <body>
@@ -472,10 +480,11 @@
       <p>Be the first to know when the film is available to watch.</p>
     </div>
     <form class="signup-form" onsubmit="handleSignup(event)">
+      <div class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="email" class="signup-input" placeholder="your@email.com" required>
       <button type="submit" class="signup-btn">Notify me</button>
     </form>
-    <div class="signup-confirm" id="signup-confirm">You're on the list. ✦</div>
+    <div class="signup-confirm" id="signup-confirm">Almost there. Check your inbox and click the link to confirm. ✦</div>
   </div>
 </div>
 <div class="contact">
@@ -501,6 +510,8 @@
 </footer>
 
 <script>
+const pageLoadedAt = Date.now();
+
 async function handleSignup(e) {
   e.preventDefault();
   const form = e.target;
@@ -508,22 +519,31 @@ async function handleSignup(e) {
   const btn = form.querySelector(".signup-btn");
   const confirm = document.getElementById("signup-confirm");
   const email = input.value.trim();
+  const website = form.querySelector('input[name="website"]').value;
+  const elapsed = Date.now() - pageLoadedAt;
+
+  // Bots fill the hidden field or submit instantly: show success, send nothing
+  if (website || elapsed < 3000) {
+    form.style.display = "none";
+    confirm.style.display = "block";
+    return;
+  }
 
   btn.textContent = "...";
   btn.disabled = true;
 
   try {
- const res = await fetch("/.netlify/functions/subscribe", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ email: email, name: name })
-});
+    const res = await fetch("/.netlify/functions/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, name: "", website: website, elapsed: elapsed })
+    });
 
-    if (res.ok || res.status === 201 || res.status === 200) {
+    if (res.ok) {
       form.style.display = "none";
       confirm.style.display = "block";
     } else {
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       console.error("MailerLite error:", data);
       btn.textContent = "Try again";
       btn.disabled = false;
