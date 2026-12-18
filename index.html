@@ -122,13 +122,14 @@
     gap: 0.6rem;
   }
 
-  .live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #f050b0;
-    box-shadow: 0 0 10px #f050b0;
-    animation: pulse 2s ease-in-out infinite;
+  .sparkle {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    color: #f860c0;
+    filter: drop-shadow(0 0 4px rgba(248,96,192,0.6));
+    animation: twinkle 3.2s ease-in-out infinite;
+    transform-origin: center;
   }
 
   .watch-buttons {
@@ -527,9 +528,10 @@
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.85) rotate(0deg);  opacity: 0.85; }
+    45%      { transform: scale(1.15) rotate(45deg); opacity: 1; }
+    60%      { transform: scale(1)    rotate(45deg); opacity: 0.95; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -822,7 +824,7 @@
 
     <!-- WATCH NOW -->
     <div class="watch" id="watch">
-      <div class="watch-label"><span class="live-dot" aria-hidden="true"></span>Now streaming</div>
+      <div class="watch-label"><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0 C13 7.5 16.5 11 24 12 C16.5 13 13 16.5 12 24 C11 16.5 7.5 13 0 12 C7.5 11 11 7.5 12 0 Z"/></svg>Now streaming</div>
       <div class="watch-buttons">
         <a class="watch-btn" href="https://www.youtube.com/watch?v=CtZR2U_mDTU" target="_blank" rel="noopener">Watch on YouTube&nbsp;<span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in a new tab)</span></a>
         <a class="watch-btn" href="https://play.google.com/store/movies/details?id=W2wr6r2AeGs.P" target="_blank" rel="noopener">Watch on Google Play&nbsp;<span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in a new tab)</span></a>
