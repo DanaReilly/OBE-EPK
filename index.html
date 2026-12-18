@@ -131,6 +131,7 @@
     animation: twinkle 3.2s ease-in-out infinite;
     transform-origin: center;
   }
+  .sparkle-2 { animation-delay: -1.6s; margin-left: -0.3em; } /* twinkles opposite the first; offsets trailing letter-spacing */
 
   .watch-buttons {
     display: flex;
@@ -220,20 +221,6 @@
     line-height: 1.15;
   }
 
-  /* ── STILLS ── */
-  .stills {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-  }
-
-  .stills img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    filter: saturate(0.95);
-  }
 
   /* ── SCREENINGS ── */
   .screenings {
@@ -540,8 +527,6 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 760px) {
     .community-grid { grid-template-columns: 1fr; }
-    .stills { grid-template-columns: 1fr 1fr; }
-    .stills img:first-child { grid-column: 1 / -1; }
   }
 
   @media (max-width: 600px) {
@@ -824,7 +809,7 @@
 
     <!-- WATCH NOW -->
     <div class="watch" id="watch">
-      <div class="watch-label"><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0 C13 7.5 16.5 11 24 12 C16.5 13 13 16.5 12 24 C11 16.5 7.5 13 0 12 C7.5 11 11 7.5 12 0 Z"/></svg>Now streaming</div>
+      <div class="watch-label"><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0 C13 7.5 16.5 11 24 12 C16.5 13 13 16.5 12 24 C11 16.5 7.5 13 0 12 C7.5 11 11 7.5 12 0 Z"/></svg>Now streaming<svg class="sparkle sparkle-2" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0 C13 7.5 16.5 11 24 12 C16.5 13 13 16.5 12 24 C11 16.5 7.5 13 0 12 C7.5 11 11 7.5 12 0 Z"/></svg></div>
       <div class="watch-buttons">
         <a class="watch-btn" href="https://www.youtube.com/watch?v=CtZR2U_mDTU" target="_blank" rel="noopener">Watch on YouTube&nbsp;<span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in a new tab)</span></a>
         <a class="watch-btn" href="https://play.google.com/store/movies/details?id=W2wr6r2AeGs.P" target="_blank" rel="noopener">Watch on Google Play&nbsp;<span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in a new tab)</span></a>
@@ -864,12 +849,6 @@
   </li>
 </ul>
 
-<!-- STILLS -->
-<div class="stills">
-  <img src="images/ariel_still.jpg" alt="A bodybuilder performs a one-arm balance during her posing routine on the Olympia stage" loading="lazy">
-  <img src="images/chelsea_hero.jpg" alt="Close-up of a bodybuilder's tanned, defined shoulder backstage" loading="lazy">
-  <img src="images/obe_still.jpg" alt="A bodybuilder practices a double-biceps pose in a neon-lit gym" loading="lazy">
-</div>
 
 <!-- SCREENINGS + EMAIL SIGNUP -->
 <div class="screenings">
