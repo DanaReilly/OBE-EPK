@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Our Body Electric — Get Notified</title>
+<title>Our Body Electric | Join the List</title>
 <link rel="icon" type="image/png" href="bicep.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 
@@ -251,14 +251,15 @@
 
   <!-- SIGNUP FORM -->
   <div class="signup-box" id="signup-box">
-    <div class="signup-heading">Get notified.</div>
-    <p class="signup-sub">Be the first to know when the film is available to watch online.</p>
+    <div class="signup-heading">Stay in the loop.</div>
+    <p class="signup-sub">News about screenings, live events and where to watch Our Body Electric. <a href="/watch" style="color:#f050b0">Watch it now&nbsp;&rarr;</a></p>
 
     <form onsubmit="handleSignup(event)" id="signup-form">
       <div class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="text" class="signup-input" id="name-input" placeholder="Your name" autocomplete="given-name">
       <input type="email" class="signup-input" id="email-input" placeholder="your@email.com" autocomplete="email" inputmode="email" required>
-      <button type="submit" class="signup-btn" id="submit-btn">Notify me</button>
+      <div id="turnstile-box" style="margin-top:10px"></div>
+      <button type="submit" class="signup-btn" id="submit-btn">Join the list</button>
     </form>
   </div>
 
@@ -266,8 +267,8 @@
   <div class="thankyou-box" id="thankyou-box">
     <div class="thankyou-mark">✦</div>
     <div class="thankyou-heading">Almost there.</div>
-    <p class="thankyou-sub">Check your inbox and click the link to confirm your email. While you wait, visit our site to learn more about the film and upcoming screenings.</p>
-    <a class="thankyou-btn" href="https://ourbodyelectricfilm.com">Visit ourbodyelectricfilm.com</a>
+    <p class="thankyou-sub">Check your inbox and click the link to confirm your email. In the meantime, Our Body Electric is now streaming on YouTube Movies and Google Play.</p>
+    <a class="thankyou-btn" href="/watch">Watch the film</a>
   </div>
 
   <a class="back-link" href="https://ourbodyelectricfilm.com">← ourbodyelectricfilm.com</a>
@@ -276,6 +277,46 @@
 
 <script>
 const pageLoadedAt = Date.now();
+/* ── Cloudflare Turnstile (bot protection) ──
+   Paste your Turnstile SITE key between the quotes. Until you do, forms work as before. */
+const TURNSTILE_SITE_KEY = '0x4AAAAAAG2hA5XbzMh7hk9j';
+let turnstileToken = '';
+let turnstileWidget = null;
+
+(function initTurnstile() {
+  if (!TURNSTILE_SITE_KEY) return;
+  window.onTurnstileLoad = function () {
+    turnstileWidget = turnstile.render('#turnstile-box', {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: 'dark',
+      appearance: 'interaction-only', // invisible unless Cloudflare needs a click
+      callback: function (t) { turnstileToken = t; },
+      'expired-callback': function () { turnstileToken = ''; },
+      'error-callback': function () { turnstileToken = ''; }
+    });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+  s.async = true;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
+// Waits up to 8 seconds for Turnstile to hand over a token
+async function getTurnstileToken() {
+  if (!TURNSTILE_SITE_KEY) return '';
+  for (let i = 0; i < 40 && !turnstileToken; i++) {
+    await new Promise(function (r) { setTimeout(r, 200); });
+  }
+  return turnstileToken;
+}
+
+// Tokens work once: get a fresh one after each attempt
+function resetTurnstile() {
+  turnstileToken = '';
+  if (turnstileWidget !== null && window.turnstile) turnstile.reset(turnstileWidget);
+}
+
 
 function showThanks() {
   document.getElementById('signup-box').style.display = 'none';
@@ -300,23 +341,27 @@ async function handleSignup(e) {
   btn.textContent = '...';
   btn.disabled = true;
 
+  const token = await getTurnstileToken();
+
   try {
     const res = await fetch('/.netlify/functions/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, name: name, website: website, elapsed: elapsed })
+      body: JSON.stringify({ email: email, name: name, website: website, elapsed: elapsed, token: token })
     });
 
     if (res.ok) {
       showThanks();
     } else {
       const data = await res.json().catch(() => ({}));
-      console.error('MailerLite error:', data);
+      console.error('Signup error:', data);
+      resetTurnstile();
       btn.textContent = 'Try again';
       btn.disabled = false;
     }
   } catch (err) {
     console.error('Network error:', err);
+    resetTurnstile();
     btn.textContent = 'Try again';
     btn.disabled = false;
   }
