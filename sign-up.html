@@ -202,10 +202,10 @@
     align-items: center;
     gap: 0.4rem;
     margin-top: clamp(1.25rem, 4vw, 1.75rem);
-    font-size: clamp(0.6rem, 2vw, 0.68rem);
+    font-size: clamp(0.75rem, 2.2vw, 0.8rem);
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(245,242,240,0.2);
+    color: rgba(245,242,240,0.65);
     text-decoration: none;
     transition: color 0.2s;
     animation: fadeUp 0.7s ease 0.4s both;
@@ -215,6 +215,7 @@
   }
 
   .back-link:hover { color: #f050b0; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #f5f2f0; outline-offset: 3px; }
 
   /* ── ANIMATION ── */
   @keyframes fadeUp {
@@ -247,7 +248,7 @@
 
 <main class="page">
 
-  <img src="images/film_title_gradient.png" alt="Our Body Electric" class="wordmark">
+  <h1 style="margin:0"><img src="images/film_title_gradient.png" alt="Our Body Electric" class="wordmark"></h1>
 
   <!-- SIGNUP FORM -->
   <div class="signup-box" id="signup-box">
@@ -256,15 +257,15 @@
 
     <form onsubmit="handleSignup(event)" id="signup-form">
       <div class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <input type="text" class="signup-input" id="name-input" placeholder="Your name" autocomplete="given-name">
-      <input type="email" class="signup-input" id="email-input" placeholder="your@email.com" autocomplete="email" inputmode="email" required>
+      <input type="text" class="signup-input" id="name-input" placeholder="Your name" aria-label="Your name" autocomplete="given-name">
+      <input type="email" class="signup-input" id="email-input" placeholder="your@email.com" aria-label="Email address" autocomplete="email" inputmode="email" required>
       <div id="turnstile-box" style="margin-top:10px"></div>
       <button type="submit" class="signup-btn" id="submit-btn">Join the list</button>
     </form>
   </div>
 
   <!-- THANK YOU STATE -->
-  <div class="thankyou-box" id="thankyou-box">
+  <div class="thankyou-box" id="thankyou-box" role="status">
     <div class="thankyou-mark">✦</div>
     <div class="thankyou-heading">Almost there.</div>
     <p class="thankyou-sub">Check your inbox and click the link to confirm your email. In the meantime, Our Body Electric is now streaming on YouTube Movies and Google Play.</p>

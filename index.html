@@ -687,6 +687,101 @@
     .host-row { grid-template-columns: 1fr; }
   }
 
+  /* ── TYPE SCALE ──
+     Larger, sturdier text. Desktop sizes first, phone sizes in the media query below.
+     Body copy uses weight 400 (not 300) and brighter greys so it reads clearly on black. */
+  .hero-eyebrow { font-size: 1.05rem; }
+  .hero-logline { font-size: 1.35rem; font-weight: 400; color: rgba(245,242,240,0.88); max-width: 640px; }
+  .watch-label { font-size: 1rem; }
+  .watch-btn { font-size: 1.05rem; padding: 1.1rem 2rem; }
+  .watch-note { font-size: 1rem; font-weight: 400; color: rgba(245,242,240,0.68); }
+
+  .laurel-top { font-size: 0.72rem; color: rgba(245,242,240,0.6); }
+  .laurel-name { font-size: 1.1rem; }
+  .laurel-leaf { width: 20px; height: 52px; }
+
+  .section-heading { font-size: 1.05rem; }
+  .screenings-section.past .section-heading { color: rgba(245,242,240,0.55); }
+  .band-eyebrow { font-size: 1rem; }
+  .band-venue { font-size: 1.2rem; }
+  .band-action { font-size: 1rem; }
+  .screening-band.past-band .band-eyebrow,
+  .screening-band.past-band .band-venue { color: rgba(245,242,240,0.6); }
+  .screening-band.past-band .band-date { color: rgba(245,242,240,0.8); }
+
+  .community-card h3 { font-size: 1.75rem; }
+
+  /* Accessibility: text on the pink band is near-black for contrast */
+  .screening-band:not(.past-band) .band-eyebrow,
+  .screening-band:not(.past-band) .band-venue,
+  .screening-band:not(.past-band) .band-action { color: #0b0b0b; }
+  .screening-band:not(.past-band) .band-eyebrow { font-weight: 600; }
+
+  /* Accessibility: clear focus ring for keyboard users */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #f5f2f0;
+    outline-offset: 3px;
+  }
+  .screening-band a:focus-visible { outline-color: #080808; }
+
+  /* Accessibility: text read by screen readers but not shown */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .laurels { list-style: none; }
+  h1.hero-title { margin: 0; font-size: inherit; }
+  .community-card p { font-size: 1.15rem; font-weight: 400; color: rgba(245,242,240,0.8); }
+  .community-card a { font-size: 1rem; }
+
+  .signup-text-block strong { font-size: 2.1rem; }
+  .signup-text-block p { font-size: 1.15rem; font-weight: 400; color: rgba(245,242,240,0.75); max-width: 440px; }
+  .signup-input { font-size: 1.05rem; width: 280px; }
+  .signup-btn { font-size: 1rem; }
+
+  .c-label { font-size: 0.9rem; }
+  .c-val { font-size: 1.25rem; }
+  footer span { font-size: 0.8rem; color: #8c8c8c; }
+
+  .host-intro { font-size: 1.1rem; font-weight: 400; color: rgba(245,242,240,0.78); }
+  .host-form label { font-size: 0.8rem; }
+  .host-form input, .host-form textarea { font-size: 1.05rem; font-weight: 400; }
+  .host-submit { font-size: 1rem; }
+  .host-done { font-size: 1.15rem; }
+
+  @media (max-width: 600px) {
+    .hero-eyebrow { font-size: 0.9rem; }
+    .hero-logline { font-size: 1.15rem; line-height: 1.6; }
+    .watch-label { font-size: 0.9rem; }
+    .watch-btn { font-size: 1rem; padding: 1.05rem 1.5rem; }
+    .watch-note { font-size: 0.95rem; }
+
+    .laurel { gap: 0.3rem; }
+    .laurel-top { font-size: 0.62rem; letter-spacing: 0.08em; white-space: nowrap; }
+    .laurel-name { font-size: 0.92rem; white-space: nowrap; }
+    .laurel-leaf { width: 13px; height: 40px; }
+
+    .section-heading { font-size: 0.9rem; }
+    .band-eyebrow { font-size: 0.85rem; }
+    .band-venue { font-size: 1.05rem; }
+    .band-action { font-size: 0.95rem; }
+
+    .community-card h3 { font-size: 1.45rem; }
+    .community-card p { font-size: 1.05rem; }
+    .community-card a { font-size: 0.95rem; }
+
+    .signup-text-block strong { font-size: 1.6rem; }
+    .signup-text-block p { font-size: 1.05rem; }
+    .signup-input { font-size: 1rem; width: 100%; } /* 16px+ stops iPhone zooming in */
+
+    .c-label { font-size: 0.8rem; }
+    .c-val { font-size: 1.1rem; }
+    footer span { font-size: 0.72rem; }
+
+    .host-intro { font-size: 1.05rem; }
+    .host-form input, .host-form textarea { font-size: 1rem; }
+  }
+
   /* ── SPAM TRAP (hidden from people, visible to bots) ── */
   .hp-field {
     position: absolute !important;
@@ -715,21 +810,23 @@
   </symbol>
 </svg>
 
+<main id="main">
+
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">A film by Dana Reilly</div>
-    <img src="images/film_title_gradient.png" alt="Our Body Electric" class="hero-title-img">
+    <h1 class="hero-title"><img src="images/film_title_gradient.png" alt="Our Body Electric" class="hero-title-img"></h1>
     <p class="hero-logline">Three elite women bodybuilders—Ariel, Amanda, and Chelsea—compete to qualify for the Ms. Olympia, the most coveted muscle show title. Together, their journeys reveal what it costs to strive for strength in a world that tells women to stay small.</p>
 
     <!-- WATCH NOW -->
     <div class="watch" id="watch">
       <div class="watch-label"><span class="live-dot" aria-hidden="true"></span>Now streaming</div>
       <div class="watch-buttons">
-        <a class="watch-btn" href="https://www.youtube.com/watch?v=CtZR2U_mDTU" target="_blank" rel="noopener">Watch on YouTube&nbsp;&rarr;</a>
-        <a class="watch-btn" href="https://play.google.com/store/movies/details?id=W2wr6r2AeGs.P" target="_blank" rel="noopener">Watch on Google Play&nbsp;&rarr;</a>
-        <a class="watch-btn secondary" href="https://youtu.be/LM8QLtEbEvk" target="_blank" rel="noopener">Watch the teaser</a>
+        <a class="watch-btn" href="https://www.youtube.com/watch?v=CtZR2U_mDTU" target="_blank" rel="noopener">Watch on YouTube&nbsp;<span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="watch-btn" href="https://play.google.com/store/movies/details?id=W2wr6r2AeGs.P" target="_blank" rel="noopener">Watch on Google Play&nbsp;<span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="watch-btn secondary" href="https://youtu.be/LM8QLtEbEvk" target="_blank" rel="noopener">Watch the teaser<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
       <p class="watch-note">Rent or buy on YouTube Movies and Google Play. Coming to Amazon Video in 2027.</p>
     </div>
@@ -737,33 +834,33 @@
 </section>
 
 <!-- LAURELS -->
-<div class="laurels" aria-label="Festival selections and support">
-  <div class="laurel">
+<ul class="laurels" aria-label="Festival selections and support">
+  <li class="laurel">
     <svg class="laurel-leaf" aria-hidden="true"><use href="#laurel-branch"/></svg>
     <div class="laurel-text"><span class="laurel-top">Official Selection</span><span class="laurel-name">Dances With Films<br>New York</span></div>
     <svg class="laurel-leaf right" aria-hidden="true"><use href="#laurel-branch"/></svg>
-  </div>
-  <div class="laurel">
+  </li>
+  <li class="laurel">
     <svg class="laurel-leaf" aria-hidden="true"><use href="#laurel-branch"/></svg>
     <div class="laurel-text"><span class="laurel-top">Official Selection</span><span class="laurel-name">Sidewalk<br>Film Festival</span></div>
     <svg class="laurel-leaf right" aria-hidden="true"><use href="#laurel-branch"/></svg>
-  </div>
-  <div class="laurel">
+  </li>
+  <li class="laurel">
     <svg class="laurel-leaf" aria-hidden="true"><use href="#laurel-branch"/></svg>
     <div class="laurel-text"><span class="laurel-top">Official Selection</span><span class="laurel-name">LA Femme<br>Film Festival</span></div>
     <svg class="laurel-leaf right" aria-hidden="true"><use href="#laurel-branch"/></svg>
-  </div>
-  <div class="laurel">
+  </li>
+  <li class="laurel">
     <svg class="laurel-leaf" aria-hidden="true"><use href="#laurel-branch"/></svg>
     <div class="laurel-text"><span class="laurel-top">Official Selection</span><span class="laurel-name">Key West<br>Film Festival</span></div>
     <svg class="laurel-leaf right" aria-hidden="true"><use href="#laurel-branch"/></svg>
-  </div>
-  <div class="laurel">
+  </li>
+  <li class="laurel">
     <svg class="laurel-leaf" aria-hidden="true"><use href="#laurel-branch"/></svg>
     <div class="laurel-text"><span class="laurel-top">Supported by</span><span class="laurel-name">Austin<br>Film Society</span></div>
     <svg class="laurel-leaf right" aria-hidden="true"><use href="#laurel-branch"/></svg>
-  </div>
-</div>
+  </li>
+</ul>
 
 <!-- STILLS -->
 <div class="stills">
@@ -776,7 +873,7 @@
 <div class="screenings">
   <!-- Update once the launch-week Q&A date and time are confirmed with Ariel, Amanda and Chelsea -->
   <div class="screenings-section upcoming">
-    <div class="section-heading">Upcoming</div>
+    <h2 class="section-heading">Upcoming</h2>
 
     <div class="screening-band">
       <div>
@@ -789,7 +886,7 @@
   </div>
 
   <div class="screenings-section past">
-    <div class="section-heading">Past Screenings</div>
+    <h2 class="section-heading">Past Screenings</h2>
 
     <div class="screening-band past-band">
       <div>
@@ -834,18 +931,18 @@
 
   <!-- BRING THE FILM TO YOUR COMMUNITY -->
   <div class="community">
-    <div class="section-heading">Bring the film to your community</div>
+    <h2 class="section-heading">Bring the film to your community</h2>
     <div class="community-grid">
       <div class="community-card">
         <h3>Host a screening</h3>
         <p>Gyms, clubs, festivals and community groups: tell us what you have in mind and we'll help you put on a screening.</p>
-        <a href="/watch#host" onclick="openHostForm(event)">Request a screening &rarr;</a>
+        <a href="/watch#host" onclick="openHostForm(event)">Request a screening <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="community-card">
         <h3>For educators</h3>
         <p>Our Body Electric is distributed to schools, universities and libraries by New Day Films, with licensing for classroom and campus use.</p>
         <!-- Swap in the film's own New Day Films page once it's live -->
-        <a href="https://www.newday.com/" target="_blank" rel="noopener">New Day Films &rarr;</a>
+        <a href="https://www.newday.com/" target="_blank" rel="noopener">New Day Films <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -861,11 +958,11 @@
       <button type="submit" class="signup-btn">Join the list</button>
     </form>
     <div id="turnstile-box"></div>
-    <div class="signup-confirm" id="signup-confirm">Almost there. Check your inbox and click the link to confirm. ✦</div>
+    <div class="signup-confirm" id="signup-confirm" role="status">Almost there. Check your inbox and click the link to confirm. ✦</div>
   </div>
 </div>
 
-<div class="contact">
+<section class="contact" aria-label="Contact">
   <div class="contact-left">
     <div class="contact-item">
       <div class="c-label">Contact</div>
@@ -877,10 +974,12 @@
     </div>
     <div class="contact-item">
       <div class="c-label">Watch</div>
-      <div class="c-val"><a href="/watch">ourbodyelectricfilm.com/watch &rarr;</a></div>
+      <div class="c-val"><a href="/watch">ourbodyelectricfilm.com/watch <span aria-hidden="true">&rarr;</span></a></div>
     </div>
   </div>
-</div>
+</section>
+
+</main>
 
 <!-- HOST A SCREENING POP-UP
      Same Netlify form as /watch ("screening-request"), so all requests land in one list. -->
@@ -900,10 +999,10 @@
     </div>
     <label>What are you hoping to do? <textarea name="message" required></textarea></label>
     <button class="host-submit" type="submit">Send request</button>
-    <p class="host-error" id="host-error">Something went wrong. Please try again, or email contact@mostlytruefilms.com.</p>
+    <p class="host-error" id="host-error" role="alert">Something went wrong. Please try again, or email contact@mostlytruefilms.com.</p>
   </form>
 
-  <div class="host-done" id="host-done">
+  <div class="host-done" id="host-done" role="status">
     <strong>Request received.</strong>
     Thank you! We'll be in touch soon about bringing Our Body Electric to your community.
   </div>
